@@ -7,7 +7,6 @@ namespace Depra.Sound
 {
 	public interface IAudioPlayer
 	{
-		void Stop();
 		PlayHandle Play(AudioEventId eventId);
 		PlayHandle Play(AudioEventId eventId, IAudioSource source);
 		PlayHandle Play(AudioEventId eventId, ReadOnlySpan<AudioParam> parameters);

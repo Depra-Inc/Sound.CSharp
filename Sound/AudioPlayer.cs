@@ -18,9 +18,6 @@ namespace Depra.Sound
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public void Stop() => _defaultSource.Stop();
-
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public PlayHandle Play(AudioEventId eventId) =>
 			Play(eventId, ReadOnlySpan<AudioParam>.Empty, _defaultSource);
 
