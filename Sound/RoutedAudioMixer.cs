@@ -20,15 +20,19 @@ namespace Depra.Sound
 			{
 				if (routes == null || routes.Length == 0)
 				{
-					throw new ArgumentException($"Audio channel '{channel}' has no routes.", nameof(channels));
+					throw new AudioChannelHasNoRoutes(channel);
 				}
 
 				foreach (var route in routes)
 				{
-					if (route == null || !usedRoutes.Add(route))
+					if (route == null)
 					{
-						throw new ArgumentException(
-							$"Route '{route}' of audio channel '{channel}' is null or already used.", nameof(channels));
+						throw new AudioRouteIsNull(channel);
+					}
+
+					if (!usedRoutes.Add(route))
+					{
+						throw new AudioRouteAlreadyUsed(channel, route);
 					}
 				}
 			}
@@ -80,6 +84,6 @@ namespace Depra.Sound
 
 		private TRoute[] RoutesOf(AudioChannelId channel) => _channels.TryGetValue(channel, out var routes)
 			? routes
-			: throw new ArgumentException($"Audio channel '{channel}' is not configured.", nameof(channel));
+			: throw new AudioChannelNotConfigured(channel);
 	}
 }

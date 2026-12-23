@@ -53,10 +53,10 @@ public sealed class RoutedAudioMixerTests
 		var mixer = CreateMixer();
 		var unknown = new AudioChannelId(42);
 
-		mixer.Invoking(x => x.IsPaused(unknown)).Should().Throw<ArgumentException>();
-		mixer.Invoking(x => x.Pause(unknown)).Should().Throw<ArgumentException>();
-		mixer.Invoking(x => x.Resume(unknown)).Should().Throw<ArgumentException>();
-		mixer.Invoking(x => x.Stop(unknown)).Should().Throw<ArgumentException>();
+		mixer.Invoking(x => x.IsPaused(unknown)).Should().Throw<AudioChannelNotConfigured>();
+		mixer.Invoking(x => x.Pause(unknown)).Should().Throw<AudioChannelNotConfigured>();
+		mixer.Invoking(x => x.Resume(unknown)).Should().Throw<AudioChannelNotConfigured>();
+		mixer.Invoking(x => x.Stop(unknown)).Should().Throw<AudioChannelNotConfigured>();
 	}
 
 	[Fact]
@@ -64,16 +64,16 @@ public sealed class RoutedAudioMixerTests
 	{
 		var act = () => new StubMixer(new() { [WORLD] = ["sfx"], [MUSIC] = ["sfx"] });
 
-		act.Should().Throw<ArgumentException>().WithMessage("*sfx*");
+		act.Should().Throw<AudioRouteAlreadyUsed>().WithMessage("*sfx*");
 	}
 
 	[Fact]
 	public void Constructor_InvalidRoutes_Throws()
 	{
 		((Action)(() => new StubMixer(null))).Should().Throw<ArgumentNullException>();
-		((Action)(() => new StubMixer(new() { [WORLD] = null }))).Should().Throw<ArgumentException>();
-		((Action)(() => new StubMixer(new() { [WORLD] = [] }))).Should().Throw<ArgumentException>();
-		((Action)(() => new StubMixer(new() { [WORLD] = [null] }))).Should().Throw<ArgumentException>();
+		((Action)(() => new StubMixer(new() { [WORLD] = null }))).Should().Throw<AudioChannelHasNoRoutes>();
+		((Action)(() => new StubMixer(new() { [WORLD] = [] }))).Should().Throw<AudioChannelHasNoRoutes>();
+		((Action)(() => new StubMixer(new() { [WORLD] = [null] }))).Should().Throw<AudioRouteIsNull>();
 	}
 
 	private static StubMixer CreateMixer() => new(new()
