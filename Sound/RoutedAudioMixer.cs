@@ -6,20 +6,16 @@ using System.Collections.Generic;
 
 namespace Depra.Sound
 {
-	/// <typeparam name="TRoute">Backend unit that a channel is made of, such as a bus or a mixer group.</typeparam>
 	public abstract class RoutedAudioMixer<TRoute> : IAudioMixer
 	{
 		private readonly HashSet<AudioChannelId> _paused = new();
-		private readonly Dictionary<AudioChannelId, TRoute[]> _channels = new();
+		private readonly IReadOnlyDictionary<AudioChannelId, TRoute[]> _channels;
 
 		protected RoutedAudioMixer(IReadOnlyDictionary<AudioChannelId, TRoute[]> channels)
 		{
-			if (channels == null)
-			{
-				throw new ArgumentNullException(nameof(channels));
-			}
+			_channels = channels ?? throw new ArgumentNullException(nameof(channels));
 
-			var owners = new Dictionary<TRoute, AudioChannelId>();
+			var usedRoutes = new HashSet<TRoute>();
 			foreach (var (channel, routes) in channels)
 			{
 				if (routes == null || routes.Length == 0)
@@ -29,20 +25,12 @@ namespace Depra.Sound
 
 				foreach (var route in routes)
 				{
-					if (route == null)
-					{
-						throw new ArgumentException($"Audio channel '{channel}' has a null route.", nameof(channels));
-					}
-
-					if (!owners.TryAdd(route, channel))
+					if (route == null || !usedRoutes.Add(route))
 					{
 						throw new ArgumentException(
-							$"Route '{route}' of audio channel '{channel}' is already used by channel '{owners[route]}'.",
-							nameof(channels));
+							$"Route '{route}' of audio channel '{channel}' is null or already used.", nameof(channels));
 					}
 				}
-
-				_channels.Add(channel, (TRoute[])routes.Clone());
 			}
 		}
 

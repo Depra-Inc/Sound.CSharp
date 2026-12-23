@@ -2,12 +2,10 @@
 // © 2024-2026 Depra <n.melnikov@depra.org>
 
 using System;
-using System.Diagnostics;
 using System.Runtime.CompilerServices;
 
 namespace Depra.Sound
 {
-	[DebuggerDisplay("AudioChannelId: {Value}")]
 	public readonly struct AudioChannelId : IEquatable<AudioChannelId>
 	{
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
