@@ -68,3 +68,24 @@ because that would box them; its `class` constraint catches this at compile
 time. Since the array retains its object references, overwrite or clear entries
 that are no longer used so they do not keep objects alive unnecessarily.
 `Play`, the source, and description must also avoid allocating internally.
+
+## Channels
+
+`IAudioPlayer` starts sounds, `IAudioMixer` controls the ones already playing.
+A channel is defined by the application and mapped to backend routes: FMOD
+buses or Unity `AudioMixerGroup`s. A route belongs to one channel only.
+
+```csharp
+public static class AudioChannels
+{
+	public static readonly AudioChannelId World = new("World");
+}
+
+mixer.Pause(AudioChannels.World);
+mixer.Resume(AudioChannels.World);
+mixer.Stop(AudioChannels.World);
+```
+
+`Pause` and `Resume` are idempotent: the first `Resume` unpauses the channel.
+Sounds started on a paused channel wait for `Resume`. `Stop` does not change
+the paused state.
