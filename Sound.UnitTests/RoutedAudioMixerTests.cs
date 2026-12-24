@@ -4,8 +4,8 @@ namespace Depra.Sound.UnitTests;
 
 public sealed class RoutedAudioMixerTests
 {
-	private static readonly AudioChannelId WORLD = new(1);
-	private static readonly AudioChannelId MUSIC = new(2);
+	private static readonly AudioChannelId WORLD = new("World");
+	private static readonly AudioChannelId MUSIC = new("Music");
 
 	[Fact]
 	public void Pause_PausesEveryRouteOfChannelOnly()
@@ -51,7 +51,7 @@ public sealed class RoutedAudioMixerTests
 	public void UnknownChannel_Throws()
 	{
 		var mixer = CreateMixer();
-		var unknown = new AudioChannelId(42);
+		var unknown = new AudioChannelId("Unknown");
 
 		mixer.Invoking(x => x.IsPaused(unknown)).Should().Throw<AudioChannelNotConfigured>();
 		mixer.Invoking(x => x.Pause(unknown)).Should().Throw<AudioChannelNotConfigured>();

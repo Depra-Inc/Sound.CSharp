@@ -14,14 +14,14 @@ namespace Depra.Sound
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static bool operator !=(AudioChannelId left, AudioChannelId right) => !left.Equals(right);
 
-		public readonly int Value;
+		public readonly string Name;
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public AudioChannelId(int value) => Value = value;
+		public AudioChannelId(string name) => Name = name;
 
-		public bool Equals(AudioChannelId other) => Value == other.Value;
+		public bool Equals(AudioChannelId other) => Name == other.Name;
 		public override bool Equals(object obj) => obj is AudioChannelId other && Equals(other);
-		public override int GetHashCode() => Value;
-		public override string ToString() => Value.ToString();
+		public override int GetHashCode() => Name?.GetHashCode() ?? 0;
+		public override string ToString() => Name ?? string.Empty;
 	}
 }

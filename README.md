@@ -78,7 +78,7 @@ buses or Unity `AudioMixerGroup`s. A route belongs to one channel only.
 ```csharp
 public static class AudioChannels
 {
-	public static readonly AudioChannelId World = new(1);
+	public static readonly AudioChannelId World = new("World");
 }
 
 mixer.Pause(AudioChannels.World);
